@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" id="metaTheme">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Tracker personale per monitorare le abitudini, la durata delle pod e gli obiettivi di riduzione.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kiwi Tracker">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Kiwi Go Tracker</title>
+  <script>
+    /* Applica il tema prima del primo disegno, per evitare lampi bianchi o neri. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('kiwi-theme') || 'light';
+        var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('metaTheme').setAttribute('content', dark ? '#070d0a' : '#ffffff');
+      } catch (e) {}
+    })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone-shell" id="phoneShell">
+    <header class="topbar" id="topbar" hidden>
+      <div class="brand" id="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">kiwi<span>tracker</span></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="install-pill" id="installButton" type="button" data-action="install" aria-label="Installa l’app" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons/sprite.svg#download"></use></svg><span>Installa</span></button>
+        <button class="icon-button" data-action="toggle-theme" type="button" aria-label="Cambia tema"></button>
+        <button class="icon-button" id="headerSettings" type="button" aria-label="Apri configuratore"><svg class="ui-icon" aria-hidden="true"><use href="icons/sprite.svg#settings"></use></svg></button>
+      </div>
+    </header>
+
+    <section id="appView" class="app-view" aria-live="polite"></section>
+
+    <nav id="bottomNav" class="bottom-nav" data-active="0" aria-label="Navigazione principale" hidden>
+      <span class="nav-pill" aria-hidden="true"></span>
+      <button class="nav-item active" data-tab="home" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/sprite.svg#home"></use></svg><span>Oggi</span></button>
+      <button class="nav-item" data-tab="calendar" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/sprite.svg#calendar-days"></use></svg><span>Analisi</span></button>
+      <button class="nav-item" data-tab="pods" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/sprite.svg#wallet"></use></svg><span>Pod e spese</span></button>
+    </nav>
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-backdrop"></div>
+      <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
